@@ -1,0 +1,25 @@
+[package]
+name = "erand-stream"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "Bounded verified-chunk archive and sync over post-quantum mutual TLS"
+keywords = ["post-quantum", "archive", "sync", "mtls", "sha3"]
+categories = ["cryptography", "network-programming"]
+license = "Apache-2.0"
+repository = "https://github.com/0x307/erand-stream"
+homepage = "https://0x307.com/crates"
+documentation = "https://docs.rs/erand-stream"
+readme = "README.md"
+
+[features]
+tls-interop = ["dep:pqc-tls", "dep:pqc-pki", "dep:witan-trust", "dep:x509-cert"]
+
+[dependencies]
+pqc-tls = { version = "0.2.0", path = "../pqc-tls", features = ["pure-pqc-mtls"], optional = true }
+pqc-pki = { version = "0.2.0", path = "../pqc-pki", optional = true }
+witan-trust = { version = "0.1.0", path = "../witan-trust", default-features = false, features = ["archive-pq"], optional = true }
+x509-cert = { version = "0.2.5", optional = true }
+witan-store = { version = "0.1.0", path = "../witan-store" }
+sha3 = "0.10"
+thiserror = "2"
